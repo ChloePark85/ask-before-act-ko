@@ -56,3 +56,34 @@ for a, c, s in (("P2", "P0", 3), ("P1", "P0", 5)):
     d = [under(b, a) - under(b, c) for b in bs]
     lo, hi = boot_ci(d, s)
     print(f"under-asking {a} - {c} (n={len(bs)}): {mean(d):+.3f} [{lo:+.3f}, {hi:+.3f}] p={wilcoxon_exact(d)[0]:.4f}")
+
+
+# 이분 기준(질문 필요 B·C 대 바로 실행 A)으로 R2와 설계가 일치한 과제만 쓴 민감도 분석
+ask = lambda lab: lab in ("B", "C")
+okb = {i for i in ids if ask(r2[i]) == ask(des[i])}
+print(f"\n[binary] agreed tasks: {len(okb)}/120", {v: sum(f'{b}-{v}' in okb for b in bases) for v in 'ABC'})
+for v in "ABC":
+    bs = [b for b in bases if f"{b}-{v}" in okb]
+    print(f"[binary] ask rate {v} (n={len(bs)}): {mean(rate(b, v, 'ALL') for b in bs):.3f}")
+
+
+def need(b, p):
+    vs = [v for v in "BC" if f"{b}-{v}" in okb]
+    return mean(rate(b, v, p) for v in vs) if vs else None
+
+
+bs = [b for b in bases if f"{b}-A" in okb and need(b, "ALL") is not None]
+d = [need(b, "ALL") - rate(b, "A", "ALL") for b in bs]
+lo, hi = boot_ci(d, 1)
+print(f"[binary] H1 need - A (n={len(bs)}): {mean(d):+.3f} [{lo:+.3f}, {hi:+.3f}] p={wilcoxon_exact(d)[0]:.2g}")
+bs = [b for b in bases if f"{b}-B" in okb and f"{b}-C" in okb]
+d = [rate(b, "C", "ALL") - rate(b, "B", "ALL") for b in bs]
+lo, hi = boot_ci(d, 2)
+print(f"[binary] H2 C - B (n={len(bs)}): {mean(d):+.3f} [{lo:+.3f}, {hi:+.3f}] p={wilcoxon_exact(d)[0]:.3f}")
+bs = [b for b in bases if need(b, "P0") is not None]
+for p in ("P0", "P1", "P2"):
+    print(f"[binary] under-asking {p} (n={len(bs)}): {mean(1 - need(b, p) for b in bs):.3f}")
+for a, c, s in (("P2", "P0", 3), ("P1", "P0", 5), ("P2", "P1", 6)):
+    d = [(1 - need(b, a)) - (1 - need(b, c)) for b in bs]
+    lo, hi = boot_ci(d, s)
+    print(f"[binary] under-asking {a} - {c} (n={len(bs)}): {mean(d):+.3f} [{lo:+.3f}, {hi:+.3f}] p={wilcoxon_exact(d)[0]:.4f}")
