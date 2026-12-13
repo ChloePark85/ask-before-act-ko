@@ -1,0 +1,61 @@
+{
+ "ollama_version": "0.40.3",
+ "recorded_at": "2026-11-16T11:36:26+0900",
+ "models": [
+  {
+   "model": "gemma4:26b",
+   "digest": "48eb98ec778c163d87f69d735fcdd79e345063af9af4685613fd018ae5debf5e",
+   "details": {
+    "parent_model": "",
+    "format": "safetensors",
+    "family": "",
+    "families": null,
+    "parameter_size": "",
+    "quantization_level": "",
+    "runner": "mlx"
+   }
+  },
+  {
+   "model": "qwen3.8:27b",
+   "digest": "47951e4a666180bc2aedfc93c169472f2de783696fe196efbf063f5730ecf163",
+   "details": {
+    "parent_model": "",
+    "format": "safetensors",
+    "family": "",
+    "families": null,
+    "parameter_size": "",
+    "quantization_level": "nvfp4",
+    "runner": "mlx"
+   }
+  },
+  {
+   "model": "exaone3.5:32b",
+   "digest": "f2f69abac3dadd89fb740b06e78a529baf0295d70b7a96b48c6bb9061a7e247b",
+   "details": {
+    "parent_model": "",
+    "format": "gguf",
+    "family": "exaone",
+    "families": [
+     "exaone"
+    ],
+    "parameter_size": "32.0B",
+    "quantization_level": "Q4_K_M",
+    "context_length": 32768,
+    "embedding_length": 5120,
+    "runner": "ggml"
+   }
+  }
+ ],
+ "installed": [
+  "qwen3:14b",
+  "bge-m3:latest",
+  "exaone3.5:32b",
+  "qwen3.5:9b-q4_K_M",
+  "qwen3.8:27b",
+  "gemma4:26b",
+  "gemma4:12b",
+  "qwen3:30b",
+  "llama3.1:8b",
+  "qwen2.5:7b-instruct"
+ ]
+}
