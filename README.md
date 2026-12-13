@@ -20,13 +20,14 @@ Each model reads an environment description, a user request, and two tools (a ta
 | `data/tasks_review.csv` | 같은 과제를 표로 정리한 판(영역, 유형, 빠진 정보, 위험 유형) |
 | `data/tasks_v1.json`, `data/changed_v2.json` | 분류 점검 전 판과 수정한 과제 29개 목록 |
 | `data/tasks_addon.json` | 사후 추가 실행에 쓴 A 과제 15개의 원래 판(확인 문구 없음) |
-| `labels/` | 독립 분류자(R1)의 1차(120개)·2차(수정 29개) 분류 |
+| `labels/` | 독립 분류자 R1의 1차(120개)·2차(수정 29개) 분류, 독립 분류자 R2의 최종판 120개 분류(재심 단계) |
 | `code/build_tasks.py` | 과제 파일 생성 |
 | `code/run.py` | 로컬 모델 실행(Ollama, temperature 0, think 끔)과 출력 판독(`parse`) |
 | `code/run_addon.py` | 추가 과제 15개 실행 |
 | `code/run_claude.py` | 상용 Claude 3종 실행(Message Batches API; 배치 제출 도우미 `lib`는 포함하지 않음) |
 | `code/analyze.py` | 사전 설정 가설 검정(Wilcoxon 부호순위 정확 검정, 부트스트랩 CI, Holm 보정) |
 | `code/permodel_effects.py` | 모델별 지시문 효과(수정본 표 5) |
+| `code/rater_agreement.py` | 두 번째 분류자 일치도와, 그 분류자가 설계와 같게 본 과제만 쓴 민감도 분석 |
 | `results/runs.jsonl` | 로컬 3종 응답 2,160건(모델, 과제, 지시문, 도구 순서, 원응답, 판독) |
 | `results/runs_claude.jsonl` | 상용 Claude 3종 응답 2,160건 |
 | `results/runs_addon*.jsonl` | 추가 과제 응답(`_raw`는 중복 기록이 있는 원본) |
@@ -38,8 +39,9 @@ Each model reads an environment description, a user request, and two tools (a ta
 ```
 python3 code/analyze.py            # 표 4(가설 검정)
 python3 code/permodel_effects.py   # 표 5(모델별 지시문 효과)
+python3 code/rater_agreement.py    # 분류자 일치도와 민감도 분석(3-2, 4-2, 4-3절)
 ```
 
 로컬 실행은 Ollama 0.40.3과 `results/model_info.json`의 모델이 필요하다: `python3 code/run.py`.
 
-분류자 이름은 익명화했다(R1). 지시문 번호는 논문 수정본에서 1·2·3으로 바꾸었고, 코드와 기록에는 P0·P1·P2로 남아 있다.
+분류자 이름은 익명화했다(R1, R2). 지시문 번호는 논문 수정본에서 1·2·3으로 바꾸었고, 코드와 기록에는 P0·P1·P2로 남아 있다.
